@@ -1,6 +1,9 @@
-# APEX — Landing Page
+# TypeFlow — Construtor de Chatbots Visuais
 
-Landing page one-pager minimalista, mobile first, com fundo preto, headline, vídeo do YouTube e botão de CTA que aparece após 3 minutos.
+TypeFlow é um construtor de formulários conversacionais e chatbots **visual
+(drag-and-drop)**, inspirado no Typebot. Crie fluxos arrastando blocos,
+conecte-os no canvas e teste a conversa em uma interface de chat — tudo no
+navegador, sem backend (os dados ficam no `localStorage`).
 
 ## Rodar localmente
 
@@ -15,12 +18,52 @@ npm run dev
 npm run build
 ```
 
-## Variáveis editáveis
+## Stack
 
-Todas ficam no topo de `src/App.jsx`:
+- **React + Vite** — base da aplicação
+- **React Router** — rotas (`HashRouter`, compatível com GitHub Pages)
+- **React Flow** — editor visual de nós e conexões
+- **Zustand** — estado global dos fluxos, persistido em `localStorage`
+- **Tailwind CSS** + componentes no estilo **shadcn/ui** (Button, Card, Input,
+  Dialog, Table, etc.)
+- **Lucide React** — ícones
 
-- `YOUTUBE_VIDEO_URL` — URL de embed do vídeo do YouTube
-- `CTA_BUTTON_URL` — link de destino do botão (WhatsApp/contato)
-- `BUTTON_DELAY_MS` — tempo até o botão aparecer (`180000` = 3 minutos)
+## Rotas
 
-Stack: React + Vite + Tailwind CSS.
+| Rota            | Descrição                                                        |
+| --------------- | ---------------------------------------------------------------- |
+| `/`             | **Dashboard** — lista de bots, criar/renomear/duplicar/excluir.  |
+| `/builder/:id`  | **Builder** — editor drag-and-drop + aba de **Resultados**.      |
+| `/viewer/:id`   | **Viewer** — runtime de chat que executa o fluxo criado.         |
+
+## Blocos disponíveis
+
+- **Mensagens:** Texto, Imagem, Vídeo
+- **Entradas de Dados:** Texto Curto, Email, Telefone, Múltipla Escolha (Botões)
+- **Lógica:** Condição (Se/Senão), Webhook (Simulado)
+
+## Como funciona
+
+1. No **Builder**, arraste blocos da barra lateral para o canvas e conecte os
+   cabos entre as saídas e entradas dos nós. O bloco **Início** marca o começo
+   do fluxo.
+2. Clique em um bloco para editar suas propriedades (texto, variável, opções,
+   condição, etc.) no painel da direita.
+3. Use **Testar** para abrir o **Viewer**: ele lê os nós e arestas, começa pelo
+   `Início`, exibe as bolhas de chat, aguarda as respostas do usuário e avança
+   pelas conexões — incluindo ramificações de Múltipla Escolha e Condição.
+4. As respostas coletadas aparecem na aba **Resultados** (tabela), com opção de
+   exportar em CSV.
+
+## Estrutura
+
+```
+src/
+  pages/        Dashboard, Builder, Viewer
+  components/
+    ui/         primitivos no estilo shadcn/ui
+    nodes/      Custom Nodes do React Flow (um arquivo por tipo)
+    Sidebar, PropertiesPanel, ResultsTab, ...
+  store/        Zustand (useFlowStore) com persistência
+  lib/          utilitários e catálogo de blocos (nodeTypes)
+```
